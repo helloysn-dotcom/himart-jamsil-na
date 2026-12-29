@@ -58,6 +58,19 @@
     .btn-glass { background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.28); backdrop-filter:blur(6px); }
     .hero-badges { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; padding-top:14px; border-top:1px solid rgba(255,255,255,.14); }
     .hero-badge { font-size:12px; font-weight:600; color:rgba(255,255,255,.82); background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.15); padding:4px 10px; border-radius:999px; }
+    .hotdeal-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+    .hotdeal-head h2 { margin:0; font-size:18px; display:inline-flex; align-items:center; gap:7px; }
+    .live-dot { width:8px; height:8px; border-radius:999px; background:var(--red); display:inline-block; }
+    .hotdeal-list { display:flex; flex-direction:column; border-top:1px solid var(--line); }
+    .hotdeal-row { display:grid; grid-template-columns:28px 1fr auto 14px; align-items:center; gap:10px; padding:12px 4px; border-bottom:1px solid var(--line); text-decoration:none; color:inherit; }
+    .hotdeal-row:last-child { border-bottom:0; padding-bottom:2px; }
+    .hotdeal-rank { font-size:14px; font-weight:900; color:var(--red); font-variant-numeric:tabular-nums; }
+    .hotdeal-info { min-width:0; }
+    .hotdeal-name { font-size:14.5px; font-weight:800; color:#16181d; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .hotdeal-model { font-size:12.5px; color:var(--muted); font-weight:600; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .hotdeal-price { font-size:15px; font-weight:900; color:#111; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .hotdeal-price.ask { color:var(--red); font-size:13.5px; }
+    .hotdeal-arrow { color:#9ca3af; font-size:18px; font-weight:700; text-align:right; }
     main { padding:18px 16px; display:flex; flex-direction:column; gap:16px; }
     .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px; box-shadow:0 2px 6px rgba(0,0,0,.04); }
     h2 { margin:0 0 12px; font-size:20px; font-weight:800; letter-spacing:-.02em; }
@@ -112,6 +125,42 @@
     </header>
 
     <main>
+      <section class="card" id="hotdeals">
+        <div class="hotdeal-head">
+          <h2><span class="live-dot"></span>실시간 핫딜</h2>
+          <span class="muted">상품 · 모델명 · 금액</span>
+        </div>
+        <div class="hotdeal-list">
+          <a class="hotdeal-row" href="seo-product-s10steam.html">
+            <span class="hotdeal-rank">01</span>
+            <div class="hotdeal-info">
+              <div class="hotdeal-name">로보락 S10 MaxV Ultra Steam</div>
+              <div class="hotdeal-model">직배수형</div>
+            </div>
+            <div class="hotdeal-price">1,710,000원</div>
+            <span class="hotdeal-arrow">›</span>
+          </a>
+          <a class="hotdeal-row" href="seo-product-s10steam.html">
+            <span class="hotdeal-rank">02</span>
+            <div class="hotdeal-info">
+              <div class="hotdeal-name">로보락 S10 MaxV Ultra Steam</div>
+              <div class="hotdeal-model">일반형(물통형)</div>
+            </div>
+            <div class="hotdeal-price">1,560,000원</div>
+            <span class="hotdeal-arrow">›</span>
+          </a>
+          <a class="hotdeal-row" href="seo-product-cuckoo-water.html">
+            <span class="hotdeal-rank">03</span>
+            <div class="hotdeal-info">
+              <div class="hotdeal-name">쿠쿠 인스퓨어 미니 100 정수기</div>
+              <div class="hotdeal-model">CP-AMS100EWH / EBL / EBK</div>
+            </div>
+            <div class="hotdeal-price ask">상담 안내</div>
+            <span class="hotdeal-arrow">›</span>
+          </a>
+        </div>
+      </section>
+
       <section class="card">
         <span class="pill">추천 공동구매 상품</span>
         <div class="product-grid">
