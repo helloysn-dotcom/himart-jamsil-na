@@ -205,31 +205,6 @@
         </div>
       </section>
 
-      <section class="card" id="quick-quote">
-        <span class="pill">입주 · 혼수 · 단품 간편 견적</span>
-        <h2>관심 품목 체크 → 문자 자동 작성</h2>
-        <p class="muted" style="margin:0 0 6px;">원하시는 품목을 여러 개 체크하시면 문자 내용에 자동으로 들어갑니다.</p>
-        <div class="chip-grid" id="item-chips">
-          <label class="chip"><input type="checkbox" value="TV" />TV</label>
-          <label class="chip"><input type="checkbox" value="냉장고" />냉장고</label>
-          <label class="chip"><input type="checkbox" value="세탁·건조기" />세탁·건조기</label>
-          <label class="chip"><input type="checkbox" value="에어컨" />에어컨</label>
-          <label class="chip"><input type="checkbox" value="로보락 S10 MaxV Ultra Steam" />로보락</label>
-          <label class="chip"><input type="checkbox" value="쿠쿠 정수기(CP-AMS100EWH/EBL/EBK)" />쿠쿠 정수기</label>
-          <label class="chip"><input type="checkbox" value="식기세척기" />식기세척기</label>
-          <label class="chip"><input type="checkbox" value="인덕션" />인덕션</label>
-          <label class="chip"><input type="checkbox" value="공기청정기" />공기청정기</label>
-          <label class="chip"><input type="checkbox" value="기타 가전" />기타 가전</label>
-        </div>
-        <input id="quote-memo" class="memo-input" type="text" placeholder="입주·설치 예정일 또는 지역 (선택 · 예: 2월 입주, 잠실)" />
-        <div class="sms-preview" id="sms-preview"></div>
-        <div class="quote-btns">
-          <a class="btn btn-red" id="quote-sms-btn" href="sms:010-6833-0621">선택 내용으로 문자 보내기</a>
-          <button type="button" class="btn btn-outline" id="quote-copy-btn">카톡용 복사</button>
-        </div>
-        <div class="copy-msg" id="copy-msg"></div>
-      </section>
-
       <section class="card" id="consult-form">
         <span class="pill">1:1 빠른 상담 신청</span>
         <h2>상담 신청 폼</h2>
@@ -306,60 +281,6 @@
   </div>
   <script>
     (function () {
-      var chips = document.querySelectorAll('#item-chips .chip');
-      var memo = document.getElementById('quote-memo');
-      var preview = document.getElementById('sms-preview');
-      var smsBtn = document.getElementById('quote-sms-btn');
-      var copyBtn = document.getElementById('quote-copy-btn');
-      var copyMsg = document.getElementById('copy-msg');
-
-      function buildMessage() {
-        var selected = [];
-        chips.forEach(function (label) {
-          var input = label.querySelector('input');
-          label.classList.toggle('active', input.checked);
-          if (input.checked) selected.push(input.value);
-        });
-        var lines = ['안녕하세요 나매니저 사이트 보고 연락드립니다.'];
-        lines.push('관심 품목: ' + (selected.length ? selected.join(', ') : '(미선택 - 상담 후 결정)'));
-        var m = memo.value.trim();
-        if (m) lines.push('일정/메모: ' + m);
-        lines.push('견적·재고 문의드려요.');
-        return lines.join('\n');
-      }
-
-      function update() {
-        var msg = buildMessage();
-        preview.textContent = msg;
-        smsBtn.href = 'sms:010-6833-0621?body=' + encodeURIComponent(msg);
-      }
-
-      chips.forEach(function (label) {
-        label.querySelector('input').addEventListener('change', update);
-      });
-      memo.addEventListener('input', update);
-
-      copyBtn.addEventListener('click', function () {
-        var msg = buildMessage();
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(msg).then(function () {
-            copyMsg.textContent = '복사됐어요! 카톡 상담창에 붙여넣어 보내시면 됩니다.';
-            setTimeout(function () { copyMsg.textContent = ''; }, 3000);
-          });
-        } else {
-          var ta = document.createElement('textarea');
-          ta.value = msg;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          copyMsg.textContent = '복사됐어요! 카톡 상담창에 붙여넣어 보내시면 됩니다.';
-          setTimeout(function () { copyMsg.textContent = ''; }, 3000);
-        }
-      });
-
-      update();
-
       var applyForm = document.getElementById('apply-form');
       var applyCopyBtn = document.getElementById('apply-copy-btn');
       var applyMsg = document.getElementById('apply-msg');
