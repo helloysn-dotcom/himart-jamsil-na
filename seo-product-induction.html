@@ -32,13 +32,22 @@
     .jump a { display:flex; align-items:center; justify-content:center; min-height:42px; border-radius:10px; border:1px solid var(--line); background:#f9fafb; color:#111; text-decoration:none; font-weight:800; font-size:14px; }
     .model-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
     @media (max-width:480px) { .model-grid { grid-template-columns:1fr; } }
-    .model-item { border:1px solid var(--line); border-radius:14px; padding:12px; background:#fff; display:flex; flex-direction:column; gap:4px; }
+    .model-item { border:1px solid var(--line); border-radius:14px; padding:12px; background:#fff; display:flex; flex-direction:column; gap:8px; }
     .model-item.hot { border-color:#fca5a5; background:#fffafa; }
     .model-item img { width:100%; border-radius:10px; display:block; background:#f2f2f2; }
-    .model-name { font-size:15.5px; font-weight:800; color:#111; line-height:1.35; margin-top:6px; }
-    .model-code { font-size:12.5px; font-weight:600; color:var(--muted); }
-    .model-price { font-size:19px; font-weight:900; color:var(--red); margin-top:2px; }
-    .model-note { font-size:12.5px; font-weight:700; color:#374151; }
+    .model-meta { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); gap:10px; align-items:start; }
+    .model-left { min-width:0; }
+    .model-specs { margin:0; padding:0 0 0 10px; list-style:none; border-left:1px solid var(--line); display:flex; flex-direction:column; gap:3px; font-size:12px; line-height:1.4; color:#4b5563; font-weight:600; }
+    .model-specs li { margin:0; font-weight:600; }
+    .model-specs li::before { content:"· "; color:var(--red); font-weight:900; }
+    .model-name { font-size:15px; font-weight:800; color:#111; line-height:1.3; }
+    .model-code { font-size:12px; font-weight:600; color:var(--muted); margin-top:2px; }
+    .model-price { font-size:18px; font-weight:900; color:var(--red); margin-top:4px; }
+    .model-note { font-size:12px; font-weight:700; color:#374151; margin-top:2px; }
+    @media (min-width:481px) {
+      .model-meta { grid-template-columns:1fr; gap:6px; }
+      .model-specs { border-left:0; border-top:1px dashed var(--line); padding:6px 0 0; }
+    }
     ul { margin:0; padding-left:20px; }
     li { margin-bottom:6px; font-weight:600; }
     .spec-table { width:100%; border-collapse:collapse; font-size:13.5px; }
@@ -80,27 +89,67 @@
         <div class="model-grid">
           <div class="model-item hot">
             <img src="assets/rinnai-cs330w.png" alt="린나이 3구 듀얼핏 RBI-CS330W" />
-            <div class="model-name">린나이 3구 듀얼핏 <span style="color:var(--red); font-size:12px;">HOT</span></div>
-            <div class="model-code">RBI-CS330W</div>
-            <div class="model-price">799,000원</div>
+            <div class="model-meta">
+              <div class="model-left">
+                <div class="model-name">린나이 3구 듀얼핏 <span style="color:var(--red); font-size:12px;">HOT</span></div>
+                <div class="model-code">RBI-CS330W</div>
+                <div class="model-price">799,000원</div>
+              </div>
+              <ul class="model-specs">
+                <li>3,400W · 1등급</li>
+                <li>듀얼링 · 쿼드존</li>
+                <li>독일 SCHOTT 글라스</li>
+                <li>타공 560×480mm</li>
+              </ul>
+            </div>
           </div>
           <div class="model-item">
             <img src="assets/rinnai-s3620abob.png" alt="린나이 3구 인덕션 RBI-S3620ABOB" />
-            <div class="model-name">린나이 3구 인덕션</div>
-            <div class="model-code">RBI-S3620ABOB</div>
-            <div class="model-price">899,000원</div>
+            <div class="model-meta">
+              <div class="model-left">
+                <div class="model-name">린나이 3구 인덕션</div>
+                <div class="model-code">RBI-S3620ABOB</div>
+                <div class="model-price">899,000원</div>
+              </div>
+              <ul class="model-specs">
+                <li>3,400W · 1등급</li>
+                <li>대1·중2 듀오존</li>
+                <li>오가닉베이지 컬러</li>
+                <li>타공 560×480mm</li>
+              </ul>
+            </div>
           </div>
           <div class="model-item">
             <img src="assets/rinnai-s3600ab.png" alt="린나이 3구 인덕션 블랙 RBI-S3600AB" />
-            <div class="model-name">린나이 3구 인덕션 블랙</div>
-            <div class="model-code">RBI-S3600AB</div>
-            <div class="model-price">790,000원</div>
+            <div class="model-meta">
+              <div class="model-left">
+                <div class="model-name">린나이 3구 인덕션 블랙</div>
+                <div class="model-code">RBI-S3600AB</div>
+                <div class="model-price">790,000원</div>
+              </div>
+              <ul class="model-specs">
+                <li>3,400W · 1등급</li>
+                <li>대1·중2 듀오존</li>
+                <li>SCHOTT 블랙 상판</li>
+                <li>타공 560×480mm</li>
+              </ul>
+            </div>
           </div>
           <div class="model-item">
             <img src="assets/rinnai-ir3001a.png" alt="린나이 하이브리드 3구 RBE-IR3001A" />
-            <div class="model-name">린나이 하이브리드 3구</div>
-            <div class="model-code">RBE-IR3001A</div>
-            <div class="model-price">599,000원</div>
+            <div class="model-meta">
+              <div class="model-left">
+                <div class="model-name">린나이 하이브리드 3구</div>
+                <div class="model-code">RBE-IR3001A</div>
+                <div class="model-price">599,000원</div>
+              </div>
+              <ul class="model-specs">
+                <li>3,300W · 2등급</li>
+                <li>인덕션2 + 하이라이트1</li>
+                <li>SCHOTT · 슬라이드</li>
+                <li>타공 560×480mm</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -113,31 +162,71 @@
         <div class="model-grid">
           <div class="model-item hot">
             <img src="assets/cuckoo-cir-hs302fb.png" alt="쿠쿠 3구 AI 인덕션 무광 CIR-HS302FB" />
-            <div class="model-name">쿠쿠 3구 AI 인덕션 무광</div>
-            <div class="model-code">CIR-HS302FB</div>
-            <div class="model-price">1,090,000원</div>
-            <div class="model-note">고객상품권 4만원 · 잠실점 단독</div>
+            <div class="model-meta">
+              <div class="model-left">
+                <div class="model-name">쿠쿠 3구 AI 인덕션 무광</div>
+                <div class="model-code">CIR-HS302FB</div>
+                <div class="model-price">1,090,000원</div>
+                <div class="model-note">상품권 4만원 · 잠실 단독</div>
+              </div>
+              <ul class="model-specs">
+                <li>3,400W · 1등급</li>
+                <li>AI 프리존 · 무광</li>
+                <li>27종 안전 · 냥이모드</li>
+                <li>588×508×57mm</li>
+              </ul>
+            </div>
           </div>
           <div class="model-item">
             <img src="assets/cuckoo-cir-ks302fb.png" alt="쿠쿠 3구 AI 인덕션 CIR-KS302FB" />
-            <div class="model-name">쿠쿠 3구 AI 인덕션</div>
-            <div class="model-code">CIR-KS302FB</div>
-            <div class="model-price">1,290,000원</div>
-            <div class="model-note">고객상품권 4만원</div>
+            <div class="model-meta">
+              <div class="model-left">
+                <div class="model-name">쿠쿠 3구 AI 인덕션</div>
+                <div class="model-code">CIR-KS302FB</div>
+                <div class="model-price">1,290,000원</div>
+                <div class="model-note">상품권 4만원</div>
+              </div>
+              <ul class="model-specs">
+                <li>3,400W · 1등급</li>
+                <li>트리플 프리존 · 끓음감지</li>
+                <li>오토포커싱 · 셰프스틱</li>
+                <li>588×508×57mm</li>
+              </ul>
+            </div>
           </div>
           <div class="model-item">
             <img src="assets/cuckoo-cir-gsff302fw.png" alt="쿠쿠 3구 AI 인덕션 화이트 CIR-GSFF302FW" />
-            <div class="model-name">쿠쿠 3구 AI 인덕션 화이트</div>
-            <div class="model-code">CIR-GSFF302FW</div>
-            <div class="model-price">1,049,000원</div>
-            <div class="model-note">고객상품권 4만원</div>
+            <div class="model-meta">
+              <div class="model-left">
+                <div class="model-name">쿠쿠 3구 AI 인덕션 화이트</div>
+                <div class="model-code">CIR-GSFF302FW</div>
+                <div class="model-price">1,049,000원</div>
+                <div class="model-note">상품권 4만원</div>
+              </div>
+              <ul class="model-specs">
+                <li>3,400W · 1등급</li>
+                <li>AI 프리존 · 끓음감지</li>
+                <li>퓨어화이트 · SCHOTT</li>
+                <li>확장화구 · 용기감지</li>
+              </ul>
+            </div>
           </div>
           <div class="model-item">
             <img src="assets/cuckoo-cir-f302fb.png" alt="쿠쿠 3구 인덕션 무광 CIR-F302FB" />
-            <div class="model-name">쿠쿠 3구 인덕션 무광</div>
-            <div class="model-code">CIR-F302FB</div>
-            <div class="model-price">712,000원</div>
-            <div class="model-note">고객상품권 4만원 (중복 여부 상담)</div>
+            <div class="model-meta">
+              <div class="model-left">
+                <div class="model-name">쿠쿠 3구 인덕션 무광</div>
+                <div class="model-code">CIR-F302FB</div>
+                <div class="model-price">712,000원</div>
+                <div class="model-note">상품권 4만원 (상담)</div>
+              </div>
+              <ul class="model-specs">
+                <li>3,400W · 프리존</li>
+                <li>9단계 온도조절</li>
+                <li>세라믹글라스 · 터치</li>
+                <li>잠금 · 일시정지</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
